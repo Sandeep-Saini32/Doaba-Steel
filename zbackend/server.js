@@ -549,3 +549,79 @@ catch(error){
 })
 
 
+const checkoutSchema=mongoose.Schema({
+
+ordername:String,
+orderemail:String,
+orderphone:Number,
+orderaddress:String,
+ordercity:String,
+orderstate:String,
+orderpin:Number,
+paymentmethod:String,
+items:[{pname:String, pimage:String, tprice:Number, tqnt:String}],
+finaltotal:Number,
+ordernum:String
+
+
+})
+
+
+const checkoutmodel=mongoose.model("checkout",checkoutSchema)
+
+app.post("/api/savecheckdata/:id",async(req,res)=>{
+
+console.log(req.body.cartdata)
+
+const checkresult= checkoutmodel({
+ordername:req.body.ordername,
+orderemail:req.body.orderemail,
+orderphone:req.body.orderphone,
+orderaddress:req.body.orderaddress,
+ordercity:req.body.ordercity,
+orderstate:req.body.orderstate,
+orderpin:req.body.orderpin,
+paymentmethod:req.body.paymentmethod,
+finaltotal:req.body.finaltotal,
+items:req.body.cartdata,
+ordernum:req.body.ordernum
+
+})
+
+const checkresponse=await checkresult.save()
+
+if(checkresponse){
+    res.send({statuscode:1})
+}
+else{
+    res.send({statuscode:0})
+}
+
+
+})
+
+
+
+
+
+
+
+// FOR GETTING SAVECHECKOUT on CHECKOUT PAGE:
+
+// app.get("/api/getcartcheck:id",async(req,res)=>{
+
+
+// const getsavecartdetail= await cartmodel.find()
+
+// if(getsavecartdetail){
+//     res.send({statuscode:1,
+//         allcartdata:getsavecartdetail
+//     })
+//    console.log(getsavecartdetail) 
+// }
+
+// else{
+//     res.send({statuscode:0})
+// }
+
+// })

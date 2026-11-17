@@ -1,0 +1,1019 @@
+
+.billing-sec{
+    padding-top: 30px;
+    padding-bottom: 30px;
+    background-color: black;
+
+}
+
+
+ @media(max-width:1200px){
+
+    .billing-sec .container {
+    
+        max-width: 100%;
+        padding-left: 25px;
+        padding-right: 25px;
+    }
+
+}
+
+
+
+.billing-leftform{
+     height: 550px;
+    border: 1px solid lightgray;
+    border-radius: 3px;
+
+
+}
+
+
+
+.billing-table h3{
+    padding-top: 15px;
+    color: white;
+
+}
+
+.name-text{
+    color: lightgray;
+
+}
+
+.name-box{
+    width: 300px;
+    background-color:transparent;
+  border: 1px solid lightgray;
+  border-radius: 2px;
+  padding: 5px;
+  padding-left: 10px;
+  color: red;
+  cursor: pointer;
+  box-sizing: border-box;
+}
+
+
+.name-box:hover{
+border: 2px solid lightgrey;
+}
+
+.name-box:focus{
+ border-color: red;   
+outline: none;
+box-shadow: none;
+
+}
+
+
+
+
+.email-box input{
+width: 300px;
+background-color: transparent;
+border: 1px solid lightgrey;
+border-radius: 2px;
+  padding: 5px;
+  padding-left: 10px;
+color: red;
+cursor: pointer;
+
+}
+
+
+.email-box input:hover{
+    border: 2px solid lightgray;
+}
+
+.email-box input:focus{
+ border-color: red;   
+outline: none;
+box-shadow: none;
+
+}
+
+
+.email-box b{
+    color: lightgray;
+}
+
+
+
+
+
+.phone-box{
+    margin-top: 15px !important;
+
+}
+
+
+
+.phone-box input {
+    /* width: 100%;
+    box-sizing: border-box; */
+    width: 300px;
+    background-color:transparent;
+  border: 1px solid lightgray;
+  border-radius: 2px;
+  padding: 5px;
+  padding-left: 10px;
+  color: red;
+  cursor: pointer;
+  box-sizing: border-box;
+
+}
+
+.phone-box input:hover{
+border: 2px solid lightgray;
+}
+
+.phone-box input:focus{
+ border-color: red;   
+outline: none;
+box-shadow: none;
+
+}
+
+
+.phone-box b{
+    color: lightgrey;
+
+}
+
+
+
+.homeadd-box{
+    margin-top: 15px !important;
+
+}
+
+.homeadd-box label {
+    display: block;
+    width: 100%;
+}
+
+
+.homeadd-box textarea {
+    width: 100%;
+    box-sizing: border-box;
+    background-color:transparent;
+  border: 1px solid lightgray;
+  border-radius: 2px;
+  padding-bottom: 40px;
+  padding-left: 10px;
+  color: red;
+  cursor: pointer;
+  box-sizing: border-box;
+
+}
+
+.homeadd-box textarea:hover{
+border: 2px solid lightgray;
+}
+
+.homeadd-box textarea:focus{
+ border-color: red;   
+outline: none;
+box-shadow: none;
+
+}
+
+
+.homeadd-box b{
+    color: lightgrey;
+
+}
+
+
+
+
+.city-row{
+    border-bottom: 1px solid lightgray;
+    margin-top: 15px !important;
+   padding-bottom: 15px;
+    box-sizing: border-box;
+    margin-left: 0px !important;
+    margin-right: 0px !important;
+}
+
+
+.city-box input {
+    width: 180px;
+    background-color:transparent;
+  border: 1px solid lightgray;
+  border-radius: 2px;
+  padding:5px;
+  padding-left: 10px;
+  color: red;
+  cursor: pointer;
+box-sizing: border-box;
+}
+
+.city-box input:hover{
+border: 2px solid lightgray;
+
+}
+
+.city-box input:focus{
+ border-color: red;   
+outline: none;
+box-shadow: none;
+
+}
+
+.city-box b{
+    color: lightgrey;
+
+}
+
+
+
+.state-box input {
+    width: 180px;
+    background-color:transparent;
+  border: 1px solid lightgray;
+  border-radius: 2px;
+  padding:5px;
+  padding-left: 10px;
+  color: red;
+  cursor: pointer;
+box-sizing: border-box;
+}
+
+.state-box input:hover{
+border: 2px solid lightgray;
+
+}
+
+
+.state-box input:focus{
+border-color:red;
+outline: none;
+box-shadow: none;
+
+}
+
+.state-box b{
+    color: lightgrey;
+
+}
+
+
+
+
+.pin-box input {
+    width: 180px;
+    background-color:transparent;
+  border: 1px solid lightgray;
+  border-radius: 2px;
+  padding:5px;
+  padding-left: 10px;
+  color: red;
+  cursor: pointer;
+box-sizing: border-box;
+}
+
+.pin-box input:hover{
+border: 2px solid lightgray;
+
+}
+
+
+.pin-box input:focus{
+border-color:red;
+outline: none;
+box-shadow: none;
+
+}
+
+
+.pin-box b{
+    color: lightgrey;
+
+}
+
+
+
+
+/* PAYMENT OPTION: */
+
+
+.payopt{
+    display: flex;
+    gap: 10px;
+}
+
+.method-head{
+    color: white;
+    padding-top: 10px;
+
+}
+
+
+
+.cod-opt{
+display: flex;
+background-color: transparent;
+align-items: center;
+
+padding-left: 10px;
+gap:12px;
+
+border: 1px solid lightgrey;
+  border-radius: 3px;
+  cursor: pointer;
+
+}
+
+/* .cod-opt input[type="radio"]{
+accent-color: white;
+cursor: pointer;
+
+}
+
+.cod-opt input[type="radio"]:hover{
+accent-color: red;
+
+} */
+
+
+.cod-opt:hover{
+border: 2px solid lightgray;
+
+}
+
+
+
+.cod-opt.click-paytype{
+    border: 2px solid red;
+}
+
+/* Hover effect */
+
+
+
+
+.truck-emoji{
+    padding-left: 5px;
+    color: white;
+    font-size: 23px;
+    
+
+}
+
+.cod-text h6{
+    font-size: 11px;
+    padding-left:0px !important;
+
+}
+
+.cod-text{
+    padding-top: 10px;
+    color: white;
+
+}
+
+
+
+.cod-text p{
+    font-size: 9px;
+    color: gray;
+    padding-left: 0px !important;
+}
+
+
+
+.upi-sign{
+    height: 35px;
+    width: 35px;
+}
+
+.prorow-detail{
+    display: flex;
+
+}
+
+
+
+
+
+/* RIGHT ORDER SUMMARY: */
+
+/* TABLE STARTED: */
+
+.right-check{
+    border: 1px solid lightgray;
+    border-radius: 2px;
+  
+}
+
+
+
+.right-check h3{
+color: white;
+padding-top: 15px;
+padding-left: 5px;
+
+}
+
+.right-table{
+    width: 100%;
+
+
+
+}
+
+
+.right-sumdata td{
+
+    padding-top: 10px;
+    border-bottom: 1px solid lightgray;
+   padding-bottom: 10px;
+
+}
+
+
+.checkimg-cell{
+    width: 0%;
+
+}
+
+
+
+.checkimg{
+    height: 70px;
+    width: 90px;
+object-fit: cover;
+display: block;
+padding-left: 7px;
+
+}
+
+
+
+.right-sumdata h6{
+    font-size: 14px;
+    color: lightgray;
+margin: 0px;
+margin-bottom: 3px;
+
+}
+
+.checkinfo-cell{
+padding-left: 5px;
+
+}
+
+
+
+
+.rightcheck-p{ 
+font-size: 12px;
+color: lightgray;
+
+
+}
+
+
+
+
+.right-qunt{
+    padding-left: 7px;
+    color: gray;
+
+}
+
+
+.check-ttprice{
+font-size: 15px;
+   padding-top: 20px;
+   padding-left: 5px;
+  color: lightgray;
+}
+
+
+
+/* SUBTOTAL STARTED */
+
+
+.summary-row td {
+    padding:5px;
+  
+}
+
+
+.check-sub{
+    
+    color: lightgray;
+
+}
+
+
+
+
+.order-sub{
+    padding-left: 5px;
+    color: lightgray;
+
+}
+
+.order-subvalue{
+    padding-left: 0px;
+    color: lightgray;
+
+}
+
+
+
+.shipping-row td{
+  padding-bottom: 5px;
+    border-bottom: 1px solid lightgray;
+}
+
+
+
+.order-ship{
+    padding-left: 5px;
+    color: lightgray;
+
+}
+
+
+.ship-value{
+    padding-left: 10px;
+    color: lightgray;
+
+}
+
+.orderamount-row td{
+    padding: 10px;
+}
+
+
+.order-amounttext{
+
+    color: lightgray;
+
+}
+
+.order-amount{
+color: red;
+
+}
+
+
+
+
+.order-btn button{
+    width: 90%;
+    height: 45px;
+   background-color: transparent;
+   color: white;
+   border: 1px solid lightgrey;
+   margin-left: 15px;
+   margin-top: 10px;
+   margin-bottom: 10px;
+   border-radius: 2px;
+}
+
+.order-btn button:hover{
+   background-color:red;
+   color: white;
+   border:none;
+}
+
+
+
+
+
+
+
+
+@media(max-width:992px){
+
+
+    .billing-leftform{
+     height: 700px;
+
+
+}
+
+
+
+.name-box{
+    width: 220px;
+}
+
+
+
+.email-box input{
+width: 220px;
+}
+
+
+
+.city-box input {
+    width: 140px;
+}
+
+
+.state-box input {
+    width: 140px;
+}
+
+.pin-box input {
+    width: 140px;
+}
+
+
+
+/* PAYMENT OPTIONS: */
+
+
+.payopt{
+   margin-left: 10px; 
+ flex-direction: column;
+
+}
+
+.cod-text h6{
+    font-size: 14px;
+
+
+}
+
+
+
+
+.cod-text p{
+    font-size: 12px;
+    color: gray;
+    padding-left: 0px !important;
+}
+
+
+
+/* TABLE STARTED: */
+
+.checkimg{
+    height: 60px;
+    width: 75px;
+/* object-fit: cover;
+display: block;
+padding-left: 7px; */
+
+
+}
+
+
+.right-sumdata h6{
+    font-size: 11px;
+margin-bottom: 3px;
+
+}
+
+.checkinfo-cell{
+padding-left: 5px;
+
+}
+
+
+
+
+.rightcheck-p{ 
+font-size: 9px;
+
+
+}
+
+
+
+
+.right-qunt{
+    padding-left: 5px;
+
+}
+
+
+.check-ttprice{
+font-size: 12px;
+   padding-top: 20px;
+   padding-left: 15px;
+
+}
+
+
+/* SUBTOTAL STARTED */
+
+
+.order-sub{
+    font-size: 13px;
+
+}
+
+.order-subvalue{
+    font-size: 13px;
+
+}
+
+
+
+
+.order-ship{
+        font-size: 13px;
+
+}
+
+
+.ship-value{
+        font-size: 13px;
+
+}
+
+.orderamount-row td{
+    padding: 10px;
+}
+
+
+.order-amounttext{
+    font-size: 14px;
+    color: lightgray;
+
+}
+
+.order-amount{
+        font-size: 14px;
+color: red;
+
+}
+
+
+
+.order-btn button{
+    width: 90%;
+    height: 40px;
+font-size: 14px;
+   margin-left: 10px;
+   margin-top: 10px;
+ 
+}
+
+}
+
+
+
+
+@media(max-width:768px){
+
+
+.right-summ{
+        margin-top: 35px !important;
+
+}
+
+.right-check h3{
+padding-top: 15px;
+padding-left: 5px;
+
+}
+
+
+
+.checkimg{
+    height: 90px;
+    width: 100px;
+
+padding-left: 10px;
+
+}
+
+
+
+.right-sumdata h6{
+    font-size: 14px;
+
+margin: 0px;
+margin-bottom: 3px;
+
+}
+
+.checkinfo-cell{
+padding-left: 10px;
+
+}
+
+
+
+
+.rightcheck-p{ 
+font-size: 12px;
+color: lightgray;
+
+
+}
+
+
+
+
+.right-qunt{
+    padding-left: 7px;
+    color: gray;
+
+}
+
+
+.check-ttprice{
+font-size: 15px;
+   padding-top: 20px;
+   padding-left: 5px;
+   margin-left: 150px;
+  color: lightgray;
+}
+
+
+
+/* SUBTOTAL STARTED */
+
+
+.summary-row td {
+    padding:7px;
+  
+}
+
+
+/* .check-sub{
+    
+    color: lightgray;
+
+} */
+
+
+
+
+.order-sub{
+    padding-left:15px !important;
+
+
+}
+
+.order-subvalue{
+    padding-left: 150px !important;
+
+}
+
+
+
+.shipping-row td{
+  padding-bottom: 5px;
+    border-bottom: 1px solid lightgray;
+}
+
+
+
+.order-ship{
+    padding-left: 15px;
+    color: lightgray;
+
+}
+
+
+.ship-value{
+    padding-left: 150px;
+    color: lightgray;
+
+}
+
+.orderamount-row td{
+    padding: 10px;
+}
+
+
+.order-amounttext{
+
+    color: lightgray;
+
+}
+
+.order-amount{
+    padding-left: 150px !important;
+color: red;
+
+}
+
+
+
+
+.order-btn button{
+    width: 90%;
+    height: 45px;
+   margin-left: 20px;
+   margin-top: 10px;
+   margin-bottom: 10px;
+   border-radius: 2px;
+}
+
+
+}
+
+
+
+@media(max-width:576px){
+
+
+.billing-leftform{
+     height: 720px;
+
+
+}
+
+.name-box{ 
+font-size: 14px;
+
+}
+
+.email-box input{
+    font-size: 14px;
+}
+
+.phone-box input{
+    font-size: 14px;
+}
+
+.homeadd-box{
+    font-size: 14px;
+}
+
+
+
+
+.city-row{
+   
+    padding-left: 5px !important;
+}
+
+.city-box input{
+width: 100px; 
+font-size: 11px;
+padding-left:5px;
+}
+
+.state-box input{
+width: 100px; 
+font-size: 11px;
+padding-left:5px; 
+
+}
+
+.pin-box input{
+width: 100px; 
+font-size: 11px;
+padding-left:5px;
+}
+
+
+
+
+
+
+
+
+
+
+.check-ttprice{
+font-size: 15px;
+   padding-top: 20px;
+   padding-left: 5px;
+   margin-left: 50px;
+  color: lightgray;
+}
+
+
+ .order-subvalue{
+    padding-left: 50px !important;
+
+} 
+
+.ship-value{
+    padding-left: 50px;
+}
+
+
+.order-amount{
+    padding-left: 50px !important;
+
+}
+
+    
+
+
+}
+
+
+
+
+
+
+
+
+
+

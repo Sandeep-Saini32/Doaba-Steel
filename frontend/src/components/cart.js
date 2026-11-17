@@ -1,7 +1,9 @@
 import { useEffect, useState } from "react"
-import { Link, useSearchParams } from "react-router-dom"
+import { Link, useNavigate, useSearchParams } from "react-router-dom"
 
 export const Cart=()=>{
+
+const navigate=useNavigate()
 
 // const [quantity,setquantity]=useState(1)
 const [carttotal,setcartotal]=useState(0)
@@ -100,6 +102,20 @@ subtotal=subtotal +(savecart[i].shopprice *savecart[i].shopqunt)
  
  sessionStorage.setItem("carttotal",JSON.stringify(subtotal)) 
 },[savecart])
+
+
+const cartsubtotal=()=>{
+
+navigate(`/checkout?id=${id}`,{
+state:{
+  cart:savecart,
+  finaltotal:carttotal
+}
+
+
+})
+
+}
 
 
 
@@ -394,7 +410,7 @@ return(
 
 {/* CHECKOUT */}
 <div className="check-btn">
-  <button>Proceed to Checkout</button>
+  <button onClick={cartsubtotal}>Proceed to Checkout</button>
 </div>
 
 

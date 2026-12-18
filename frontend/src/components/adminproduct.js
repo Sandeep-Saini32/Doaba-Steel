@@ -5,7 +5,8 @@ import { Link } from "react-router-dom"
 export const Adminproduct=()=>{  
 
 // selected category
-const[procategory,setprocategory]=useState("")
+const[procatname,setprocatname]=useState("")
+const[procatid,setprocatid]=useState("")
 
 const [proname,setproname]=useState("")
 const [prosize,setprosize]=useState("")
@@ -72,7 +73,9 @@ const proadd=async(e)=>{
     e.preventDefault()
 
     const prodata=new FormData()
-prodata.append("procategory",procategory)
+prodata.append("procatname",procatname)
+prodata.append("procatid", procatid)
+
 prodata.append("proname",proname)
 prodata.append("prosize",prosize)
 prodata.append("proprice",proprice)
@@ -92,15 +95,15 @@ if(addresult.ok){
 if(res.statuscode===1){
     // alert("product data saved")
 
-  setprocategory("")  
+    setprocatid("")
+  setprocatname("")  
 setproname("")
     setprosize("")
     setproprice("")
     setprodetail("")
     setpropic("")
     
-
-    getproduct()
+getproduct()
 }
 else{
     alert("product data not saved")
@@ -164,7 +167,8 @@ if(dellresult){
 
 const proedit=(pdata)=>{
 
-    setprocategory(pdata.procategory)
+setprocatid(pdata.procatid)
+    setprocatname(pdata.procatname)
    setproname(pdata.proname)
    setprosize(pdata.prosize)
    setproprice(pdata.proprice)
@@ -185,7 +189,8 @@ const proup=async(e)=>{
 
 const updatedata= new FormData()
 
-updatedata.append("procategory",procategory)
+updatedata.append("procatid",procatid)
+updatedata.append("procatname",procatname)
 updatedata.append("proname",proname)
 updatedata.append("prosize",prosize)
 updatedata.append("proprice",proprice)
@@ -206,7 +211,7 @@ if(upresult.ok){
 if(upres.statuscode===1){
     alert("pro data updated")
 
-setprocategory("")
+setprocatname("")
    setproname("")
     setprosize("")
     setproprice("")
@@ -270,8 +275,17 @@ return(
 <label><b>Select Category</b><br/>
 
 <div className="catbox">
-<select className="catname-text" value={procategory}
- onChange={(e)=>setprocategory(e.target.value)}>
+<select className="catname-text" value={procatid}
+ onChange={(e)=>{
+
+const selectedcat=getcat.find(
+    (item)=> item._id === e.target.value
+)
+setprocatid(selectedcat._id)
+setprocatname(selectedcat.catname)
+
+ }}>
+
 
     <option>
         Category Name
@@ -280,7 +294,7 @@ return(
 {
     getcat.map((item,index)=>(
 
-        <option key={index}>{item.catname}
+        <option value={item._id} key={index}>{item.catname}
 
         </option>
 
@@ -288,6 +302,7 @@ return(
 }
 
 </select>
+
 <i className="fa-solid fa-angle-down"></i>
 
 </div>
@@ -455,7 +470,7 @@ return(
 
           </td>
 
-          <td>{item.procategory}</td>
+          <td>{item.procatname}</td>
 
           <td>{item.proname}</td>
 
@@ -532,7 +547,7 @@ return(
           <div className="col-8 col-sm-6">
             <h4>{item.proname}</h4>
 
-             <p className="pro-name-category"><b>Category:</b> {item.procategory}</p>
+             <p className="pro-name-category"><b>Category:</b> {item.procatname}</p>
 
                <div className="pro-size-price">
 

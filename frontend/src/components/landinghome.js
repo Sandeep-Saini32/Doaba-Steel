@@ -1,48 +1,36 @@
 import { useEffect, useState } from "react"
+import { Link } from "react-router-dom"
 
 export const Landinghome=()=>{
 
-// for gettinng product
-const [savepro,setsavepro]=useState([])
-
-useEffect(()=>{
-getproduct()
-
-},[])
-
 // getting categories
 const [getcat,setgetcat]=useState([])
+
+// for latest featured collection
+const[latestpro,setlatestpro]=useState([])
+
+
+// for getting latest featured collection
+const[ralinghome,setralinghome]=useState([])
+
+
+useEffect(()=>{
+  getralingpro()
+},[])
+
+
+
 useEffect(()=>{
 getcategory()
 
 },[])
 
 
+useEffect(()=>{
+getlatestproduct()
 
-const getproduct=async()=>{
+},[])
 
-    const saveprodata=await fetch("http://localhost:9000/api/getsavepro",{
-method:"get"
-
-
-    })
-
-  if(saveprodata){
-
-    const data= await saveprodata.json()
-
-if(data.statuscode===1){
-    // alert("product fetched")
-    setsavepro(data.allproduct)
-}
-
-else{
-    alert("product not fetched")
-}
-
-  }  
-
-}
 
 
 // getting categories
@@ -69,6 +57,110 @@ else{
 }
 
 }
+
+
+
+// for getting latest featured collection
+
+const getlatestproduct=async()=>{
+
+
+const getlatestprodata=await fetch("http://localhost:9000/api/getlatestpro",{
+method:"get",
+
+
+})
+
+if(getlatestprodata){
+  const latestdata= await getlatestprodata.json()
+
+  if(latestdata.statuscode===1){
+    // alert("latest product fetched")
+    setlatestpro(latestdata.allproduct)
+  }
+
+ else{
+  alert("latest product not fetched")
+ } 
+
+}
+
+
+}
+
+
+
+
+// for getting raling collection
+
+const getralingpro=async()=>{
+
+
+const getralingprodata=await fetch("http://localhost:9000/api/getraling",{
+method:"get"
+
+})
+
+if(getralingprodata){
+
+
+  const data= await getralingprodata.json()
+
+  if(data.statuscode===1){
+    // alert("raling product fetched")
+    setralinghome(data.allproduct)
+  }
+
+else{
+  alert("raling product not fetched")
+}
+
+
+}
+
+
+
+}
+
+
+
+
+
+
+
+
+
+
+
+
+// const getproduct=async()=>{
+
+//     const saveprodata=await fetch("http://localhost:9000/api/getsavepro",{
+// method:"get"
+
+
+//     })
+
+//   if(saveprodata){
+
+//     const data= await saveprodata.json()
+
+// if(data.statuscode===1){
+//     // alert("product fetched")
+//     setsavepro(data.allproduct)
+// }
+
+// else{
+//     alert("product not fetched")
+// }
+
+//   }  
+
+// }
+
+
+
+
 
 
 
@@ -130,6 +222,9 @@ railings and custom metal solutions.
 </section>
 
 
+
+
+
 {/* BANNER ICONS: */}
 
 <section className="banner-icon-sec">
@@ -138,7 +233,7 @@ railings and custom metal solutions.
   <div className="row">
 
     <div className="col-lg-3 col-sm-6 col-6 banner-icon">
-      <h1><i class="fa-solid fa-screwdriver-wrench"></i></h1>
+      <h1><i className="fa-solid fa-screwdriver-wrench"></i></h1>
       <p><b>Custom Fabrication</b><br/>
       as per your requirement
       </p>
@@ -155,7 +250,7 @@ railings and custom metal solutions.
 
 
  <div className="col-lg-3  col-sm-6 col-6 banner-icon">
-      <h1><i class="fa-solid fa-layer-group"></i></h1>
+      <h1><i className="fa-solid fa-layer-group"></i></h1>
       <p><b>Quality Materials</b><br/>
      Premium steel used
       </p>
@@ -166,7 +261,7 @@ railings and custom metal solutions.
 
     
  <div className="col-lg-3  col-sm-6 col-6 banner-icon">
-      <h1><i class="fa-solid fa-truck"></i></h1>
+      <h1><i className="fa-solid fa-truck"></i></h1>
       <p><b>On-Time Delivery</b><br/>
      Your project, our priority
       </p>
@@ -179,6 +274,11 @@ railings and custom metal solutions.
 </div>
 
 </section>
+
+
+
+
+
 
 
 
@@ -206,17 +306,23 @@ railings and custom metal solutions.
 {
 getcat.map((item,index)=>(
 
+
 <div className="col-sm-3 col-6 home-categories" key={index}>
 
-<img
+<Link to={`/shopcat/?id=${item._id}`} className="catlink">
+<div>
+  <img
 src={`http://localhost:9000/${item.catpic}`}
 className="home-cat-img"
 />
 
-<p>{item.catname}</p>  
- 
+<p>{item.catname}</p> 
+  </div> 
+</Link>
 
-</div>
+ </div>
+
+
 
 
 
@@ -237,32 +343,53 @@ className="home-cat-img"
 
 
 
+{/* Featured products */}
 
+<section className="featured-sec"> 
 
-{/* <div className="container">
+<div className="container">
 
-<h1>user home page</h1>
 <div className="row">
 
+  <div className="col-12 text-white heading-text">
+<p className="capital-heading">EXPLOUR OUR DESIGNS</p>  
+<h2><b>Our Featured Collection</b></h2>
+<p className="heading-pera">Discover our quality steel products, designed for strength and durability.</p>
 
-map functionfor get method
+  </div>
 
 {
+latestpro.map((item,index)=>(
+<div className="col-md-3  mb-4 col-6" key={index}>
 
-savepro.map((item,index)=>(
-<div className="col-lg-3 col-md-4 col-6 mb-4" key={index}>
+  <div className="homeshop-card">
 
 <img
 src={`http://localhost:9000/${item.propic}`}
-width={"150px"}
+className="homeshop-img"
 
-/>  
-<p>{item.proname}</p>  
-<p>{item.proprice}</p>  
-<p>{item.prodetail}</p>  
+/> 
+
+<div className="homeshop-info">
+<p className="homep-name"><b>{item.proname}</b></p>  
+<p className="homep-price"><i className="fa-solid fa-indian-rupee-sign shop-ruppee"></i><b>{Number(item.proprice).toLocaleString("en-IN")}</b></p>  
+
+<Link to={`/shopdetail/?id=${item._id}`}>
+
+<button>View Details
+  <i className="fa-solid fa-arrow-right-long shop-rightarrow">
+  </i></button>
+
+
+</Link>
+
+</div>
+ 
 
 </div>
 
+
+    </div>
 
 
 ))
@@ -270,45 +397,299 @@ width={"150px"}
 
 }
 
+
+
 </div>
-</div> */}
+
+
+
+</div>
+
+</section>
+
+
+
+
+{/* Recent products */}
+
+<section className="recent-sec"> 
 
 <div className="container">
-    <table>
-<tr>
-    <td>day 1</td>
-    <td>day 2</td>
-    <td>day 3</td>
-</tr>
 
-<tr>
-    <td>day 4</td>
-    <td>day 5</td>
-    <td>day 6</td>
-</tr>
+<div className="row">
 
-    </table>
-
-</div>
-
-
-<div class="container">
-  <div class="row">
-
-    <div class="col-lg-4  col-md-12 col-sm-6 bg-dark text-white p-5">
-      Header
-    </div>
-
-    <div class="col-lg-4 col-md-6 col-sm-6  bg-warning p-5">
-      Sidebar
-    </div>
-
-    <div class="col-lg-4 col-md-6 col-sm-12  bg-info p-5">
-      Content
-    </div>
+  <div className="col-12 text-white heading-text">
+<p className="capital-heading">BUIT WITH QUALITY</p>  
+<h2><b>Our Recent Projects</b></h2>
+<p className="heading-pera">Explore our latest steel fabrication projects, crafted with quality and durability.</p>
 
   </div>
+
+
+<div className="col-md-3  mb-4 col-6">
+
+  <div className="recentshop-card">
+
+<img src="/images/modern-maingate.jpg" className="recentshop-img"></img>
+
+<div className="recentshop-info">
+<p className="recentp-name"><b>Modern Main Gate</b></p>  
+
+
 </div>
+ 
+</div>
+ </div>
+
+
+
+<div className="col-md-3  mb-4 col-6">
+
+  <div className="recentshop-card">
+
+<img src="/images/recent-window.jpg" className="recentshop-img"></img>
+
+<div className="recentshop-info">
+<p className="recentp-name"><b>Window Fabrication</b></p>  
+</div>
+ 
+</div>
+ </div>
+
+
+
+<div className="col-md-3  mb-4 col-6">
+
+  <div className="recentshop-card">
+
+<img src="/images/recent-grill.jpg" className="recentshop-img"></img>
+
+<div className="recentshop-info">
+<p className="recentp-name"><b>Balcony Raling</b></p>  
+</div>
+ 
+</div>
+ </div>
+
+
+
+
+<div className="col-md-3  mb-4 col-6">
+
+  <div className="recentshop-card">
+
+<img src="/images/recent-doorwork.jpg" className="recentshop-img"></img>
+
+<div className="recentshop-info">
+<p className="recentp-name"><b>Door Frame Work</b></p>  
+</div>
+ 
+</div>
+ </div>
+
+
+
+</div>
+
+</div>
+
+</section>
+
+
+
+{/* 
+ABOUT DOABA COMPANY: */}
+
+
+<section className="home-aboutsec">
+<div className="container">
+
+<div className="row pt-5">
+
+<div className="col-md-6">
+
+  <img src="/images/home-guyswelding.jpg" className="gateweldingimg">
+  </img>
+
+</div>
+
+
+
+<div className="col-md-6 mt-3 company-rightpera">
+
+<div className="company-heading">
+  <p>ABOUT OUR COMPANY</p>
+  <h2>About <b className="company-name">Doaba Steel</b></h2>
+</div>
+
+
+<div className="company-pera">
+  
+  <p>
+Doaba Steel Fabricators & Works specializes in high-quality steel fabrication, welding and customized metal solutions.
+We manufacture stylish gates, doors, windows and railings to suit your needs.
+</p>
+
+<p>
+  We focus on durable materials, precise workmanship and customer satisfaction to deliver products that stand the test of time.
+</p>
+
+
+</div>
+
+<Link to={"/about"}>
+<div className="company-know">
+  
+  <button>Know More
+     <i className="fa-solid fa-arrow-right-long"></i>
+  </button>
+</div>
+
+</Link>
+
+
+</div>
+
+
+
+</div>
+
+
+
+</div>
+
+
+</section>
+
+
+
+{/* Raling collections */}
+
+<section className="featured-sec"> 
+
+<div className="container">
+
+<div className="row pt-5">
+
+  <div className="col-12 text-white heading-text">
+<p className="capital-heading">EXPLOUR OUR DESIGNS</p>  
+<h2><b>Steel Ralings Collection</b></h2>
+<p className="heading-pera">Stylish and durable railing designs for modern spaces.</p>
+
+  </div>
+
+{
+ralinghome.map((item,index)=>(
+<div className="col-md-3  mb-4 col-6" key={index}>
+
+  <div className="homeshop-card">
+
+<img
+src={`http://localhost:9000/${item.propic}`}
+className="homeshop-img"
+
+/> 
+
+<div className="homeshop-info">
+<p className="homep-name"><b>{item.proname}</b></p>  
+<p className="homep-price"><i className="fa-solid fa-indian-rupee-sign shop-ruppee"></i><b>{Number(item.proprice).toLocaleString("en-IN")}</b></p>  
+
+<Link to={`/shopdetail/?id=${item._id}`}>
+
+<button>View Details
+  <i className="fa-solid fa-arrow-right-long shop-rightarrow">
+  </i></button>
+
+
+</Link>
+
+</div>
+ 
+
+</div>
+
+
+    </div>
+
+
+))
+
+
+}
+
+
+
+</div>
+
+
+
+</div>
+
+</section>
+
+
+
+{/* CUSTOMER FEEDBACK */}
+
+<section className="feedback-sec">
+  <div className="container">
+    <div className="row pt-4 pb-4 review-row">
+  
+  <div className="col-12 text-white heading-text">
+<p className="capital-heading">CUSTOMER FEEDBACK</p>  
+<h2><b>What Our Customers Says</b></h2>
+<p className="heading-pera">Trusted by our customers for quality and craftsmanship.</p>
+
+  </div>
+
+<div className="col-sm-6 mt-5">
+ 
+ <div className="review-users">
+   <p>"Excellent quality and finishing. Very satisfied with the work."</p>
+  
+  <h6 className="review-username"> <i class="fa-solid fa-user review-userfont"></i><b> Vivek Kumar </b>
+  <i className="fa-solid fa-star review-star"></i> <i className="fa-solid fa-star review-star"></i> <i className="fa-solid fa-star review-star"></i>  <i className="fa-solid fa-star review-star"></i> <i className="fa-solid fa-star review-star"></i>
+  
+  </h6>
+
+ </div>
+
+</div>
+
+
+
+<div className="col-sm-6 mt-5">
+ 
+ <div className="review-users">
+   <p>"Good workmanship and timely completion of the project."</p>
+ 
+  <h6 className="review-username"> <i class="fa-solid fa-user review-userfont"></i><b> Manpreet Singh </b>
+  <i className="fa-solid fa-star review-star"></i> <i className="fa-solid fa-star review-star"></i> <i className="fa-solid fa-star review-star"></i>  <i className="fa-solid fa-star review-star"></i> <i className="fa-solid fa-star review-star"></i>
+  
+  </h6>
+
+ </div>
+
+</div>
+
+
+
+
+    </div>
+
+
+  </div>
+
+
+
+
+</section>
+
+
+
+
+
+
 
 
 

@@ -11,6 +11,7 @@ app.use(exprees.json())
 app.use("/uploads",exprees.static("uploads"))
 
 const path = require("path")
+const { type } = require("os")
 // const { runInNewContext } = require("vm")
 
 
@@ -128,13 +129,21 @@ const upload=multer({storage})
 
 // saving product info
 const productSchema=mongoose.Schema({
-procategory:String,    
+
+   procatid: {
+        type: mongoose.Schema.Types.ObjectId,
+        ref: "category"
+    },    
+procatname:String,    
 proname:String,
 prosize:String,
 proprice:String,
 prodetail:String,
 propic:String,
-addedon:String
+addedon:{
+    type:Date,
+    default:Date.now
+}
 
 })
 
@@ -155,7 +164,8 @@ else{
 
 let newrecord= new productmodel({
 
-procategory:req.body.procategory,    
+procatid:req.body.procatid,  
+procatname:req.body.procatname,    
 proname:req.body.proname,
 prosize:req.body.prosize,
 proprice:req.body.proprice,
@@ -242,7 +252,7 @@ pic=req.body.oldpic
 const result = await productmodel.updateOne({_id:req.params.id},{
 
     $set:{
-        procategory:req.body.procategory,
+        procatname:req.body.procatname,
         proname:req.body.proname,
         prosize:req.body.prosize,
         proprice:req.body.proprice,
@@ -262,6 +272,8 @@ else{
 }
   
 })
+
+
 
 
 // saving category info
@@ -603,25 +615,56 @@ else{
 
 
 
+// HOME PAGE WORK now
+
+
+// FOR GETTING PARTICULAR CATEGORY PRODUCTS on SHOP PAGE through home page:
+
+app.get("/api/cathomepro/:id",async(req,res)=>{
+const gethomepro= await productmodel.find({procatid:req.params.id})
+
+if(gethomepro){
+    res.send({statuscode:1,allproduct:gethomepro})
+   console.log(gethomepro) 
+}
+
+else{
+    res.send({statuscode:0})
+}
+
+})
 
 
 
-// FOR GETTING SAVECHECKOUT on CHECKOUT PAGE:
+// getting latest pro
+app.get("/api/getlatestpro",async(req,res)=>{
+const latestresult=await productmodel.find().sort({"addedon":-1}).limit(4)
 
-// app.get("/api/getcartcheck:id",async(req,res)=>{
+if(latestresult){
+    res.send({statuscode:1,allproduct:latestresult})
+}
+
+else{
+    res.send({statuscode:0})
+}
 
 
-// const getsavecartdetail= await cartmodel.find()
+})
 
-// if(getsavecartdetail){
-//     res.send({statuscode:1,
-//         allcartdata:getsavecartdetail
-//     })
-//    console.log(getsavecartdetail) 
-// }
 
-// else{
-//     res.send({statuscode:0})
-// }
 
-// })
+// getting raling home
+app.get("/api/getraling",async(req,res)=>{
+const ralingresult=await productmodel.find({procatid:"6a9af33de1f7341f2b43e034"}).limit(4)
+
+if(ralingresult){
+    res.send({statuscode:1,allproduct:ralingresult})
+}
+
+
+else{
+    res.send({statuscode:0})
+}
+
+
+})

@@ -90,6 +90,7 @@ cursor: pointer;
 }
 
 .nav-name a{
+  
     color: white;
     text-decoration: none;
     cursor: pointer;
@@ -165,11 +166,11 @@ cursor: pointer;
 
 /* 3rd div */
 
- .nav-right{
+ /* .nav-right{
  padding-left: 0px;
   
 
-} 
+}  */
  
  .welcome-text{
     color: lightgrey;

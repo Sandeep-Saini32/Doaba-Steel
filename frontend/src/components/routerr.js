@@ -19,6 +19,8 @@ import { Cart } from "./cart"
 import { Shopdetail } from "./shopdetail"
 import { Checkout } from "./checkout"
 import { Invoince } from "./invoince"
+import { Shopcat } from "./shopcat"
+import { Footer } from "./footer"
 
 export const Routerr=()=>{
 
@@ -45,6 +47,8 @@ return(
 <Route  path="shopdetail"element={<Shopdetail/>} />
 <Route path="checkout" element={<Checkout/>}/>
 <Route path="invoince" element={<Invoince/>} />
+<Route path="shopcat" element={<Shopcat/>} />
+<Route path="footer" element={<Footer/>} />
 
 
 </Routes>

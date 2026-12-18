@@ -1,0 +1,456 @@
+.footer-sec{
+    background-color: black;
+color: lightgray;
+border-top: 1px solid gray;
+}
+
+
+/* @media(max-width:1200px){
+
+ .footerdesktop-row{
+   padding-left: 25px !important;
+
+
+}
+   
+
+} */
+
+
+.footerdesktop-row{
+ border-bottom: 1px solid grey;
+ padding-bottom: 5px;
+
+}
+
+
+    .footerdesktop-row > div {
+        display: flex;
+        justify-content: center;
+
+    }
+
+
+
+.footer-contact h4{
+    color: white;
+}
+
+
+.footer-contact ul{
+    list-style: none;
+    margin: 0;
+    padding: 0;
+
+}
+
+
+.footer-contact ul li i{
+    color: red;
+}
+
+
+
+/* 2nd row: */
+
+
+.footer-quick h4{
+    color: white;
+}
+
+
+
+.footer-quick ul{
+  list-style: none;
+
+}
+
+.quick-link{
+    color: white;
+  text-decoration: none;
+  
+}
+
+.quick-link:hover{
+    color: red;
+border-bottom: 1px solid red;
+}
+
+
+
+
+/* 3rd colunm / 4th colunm */
+
+.footer-services h4{
+    color: white;
+}
+
+
+.footer-services ul{
+    list-style: none;
+    margin-left: -10px;
+
+}
+
+
+.footer-services ul li i{
+    color: red;
+
+
+}
+
+
+/* for mobile */
+
+.footer-mobile{
+    display: none;
+
+}
+
+
+
+
+
+
+/* footer media logo row: */
+
+.logo-row{
+    margin-top: 20px !important;
+display: flex;
+justify-content: space-around;
+gap: 100px;
+
+}
+
+
+
+.media-icons{
+    display: flex;
+    gap: 10px;
+  /* margin-right: 100px; */
+}
+
+
+.media-icons i{
+    color: red;
+    font-size: 25px;
+   
+}
+
+
+
+/* footer payment logo: */
+
+.payment-icons{
+display: flex;
+  height: 30px;
+ gap:10px;
+}
+
+
+.payment-icons h5{
+    color: white;
+ margin: 0px;
+ padding: 0px;
+
+}
+
+
+.payment-icons img{
+    border-radius: 2px;
+
+}
+
+
+.logo-help{
+    color: red;
+  
+
+}
+
+
+.right-action{
+
+margin-top: 10px;
+padding-bottom: 1px;
+text-align: center;
+}
+
+
+
+
+
+@media(max-width:992px){
+
+
+.footerdesktop-row h4{
+    font-size: 17px;
+}
+
+
+.footerdesktop-row ul li{
+font-size: 12px;
+
+}
+
+
+/* footer media logo: */
+
+ .logo-row{
+    gap: 8px;
+    margin-top: 20px !important;
+padding-left: 20px;
+
+
+} 
+
+.media-icons{
+margin-right:0px;
+    gap: 7px;
+}
+
+
+.media-icons i{
+    font-size: 22px;
+}
+
+
+/* footer payment logo: */
+
+.payment-icons{
+
+    height: 25px;
+   gap:10px;
+
+}
+
+
+.payment-icons h5{
+font-size: 17px;
+}
+
+
+.payment-icons img{
+    border-radius: 2px;
+}
+
+
+.logo-help{
+  
+    font-size: 15px;
+
+}
+
+.right-action p{
+
+font-size:14px;
+}
+
+
+
+}
+
+
+
+
+
+@media(max-width:768px){
+
+.footerdesktop-row h4{
+   
+    font-size: 23px;
+}
+
+
+.footerdesktop-row ul li{
+
+font-size: 16px;
+
+}
+
+.footer-services{
+    margin-top: 25px;
+
+}
+
+
+
+/* footer media logo: */
+
+.logo-row{
+    margin-top: 20px !important;
+
+
+}
+
+.media-icons{
+
+    gap: 3px;
+
+}
+
+.media-icons i{
+    font-size: 18px;
+}
+
+
+/* footer payment logo: */
+
+.payment-icons{
+ height: 20px;
+   gap:5px;
+
+}
+
+
+/* .payment-icons h5{
+font-size: 14px;
+} */
+
+
+.logo-help{
+    font-size: 13px;
+
+}
+
+
+
+.right-action p{
+
+font-size: 14px;
+}
+
+
+
+
+}
+
+
+
+
+
+@media(max-width:576px){
+
+
+.footerdesktop-row{
+    display: none !important;
+}
+
+
+.footer-mobile{
+    display: block;
+padding-top: 13px;
+padding-bottom: 1px;
+
+}
+
+.mobile-head{
+    border-bottom: 1px solid grey;
+padding-bottom: 10px;
+}
+
+
+
+.head-data{
+    display: flex;
+    justify-content: center;
+    gap: 15px;
+
+}
+
+
+.head-data i{
+    color: red;
+
+}
+
+
+.footer-email{
+    margin-top: 5px;
+    text-align: center;
+
+}
+
+
+.footer-email i{
+    color: red;
+
+}
+
+
+/* LAPTOP / TAB: */
+
+.logo-row{
+    display: none;
+
+}
+
+
+/* MOBILE footer media logo: */
+
+.mobilelogo-row{
+    margin-top: 20px !important;
+display: flex;
+justify-content: space-around;
+
+}
+
+
+
+.mobilemedia-icons{
+    display: flex;
+    gap: 4px;
+
+}
+
+
+.mobilemedia-icons i{
+    color: red;
+    font-size: 22px;
+   
+}
+
+
+
+/* footer payment logo: */
+
+.mobilepayment-icons{
+display: flex;
+  height: 23px;
+ gap:5px;
+}
+
+
+.mobilepayment-icons h5{
+    color: white;
+ margin: 0px;
+ padding: 0px;
+ font-size: 15px;
+
+}
+
+
+.mobilepayment-icons img{
+    border-radius: 2px;
+
+}
+
+
+.right-action{
+    display: none;
+
+}
+
+
+
+.mobileright-action{
+    font-size: 13px;
+text-align: center;
+margin-top: 15px;
+
+}
+
+
+}
+
+

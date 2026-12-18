@@ -6,6 +6,7 @@ import { Usercontext } from './components/usercontext';
 import 'bootstrap/dist/css/bootstrap.min.css';
 import { Adminheader } from './components/adminheader';
 import { Userheader } from './components/userheader';
+import { Footer } from './components/footer';
 
 
 function App() {
@@ -31,7 +32,7 @@ if(savedrole){
 
 
 </Usercontext.Provider>
-
+<Footer/>
 
 
 </>
